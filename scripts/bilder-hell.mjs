@@ -24,26 +24,7 @@ const sv = async (b, n, ws, q) => { for (const w of ws) { await sharp(b).resize(
   await sv(b, 'tal-hell', [900, 1600, 2000], 56);
   await sharp(b).png().toFile(process.argv[2] + '/tal-hell.png');
 }
-// --- Portrait: Hintergrund aufhellen (Maske aus der Freistellung), Haut ruhiger
-{
-  const W = 2000, H = 1504;
-  const src = await sharp(A + 'bilder/portrait.jpg').removeAlpha().raw().toBuffer();
-  const m = await sharp(A + 'portrait-freigestellt.png').extractChannel(3).blur(2.2).raw().toBuffer();
-  const o = Buffer.alloc(W * H * 3);
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const j = y * W + x, i = j * 3, a = m[j] / 255, l = (0.2126 * src[i] + 0.7152 * src[i + 1] + 0.0722 * src[i + 2]);
-    const r = Math.hypot((x - 960) / 1250, (y - 560) / 1150), hell = 1.52 - 0.16 * Math.min(1, r);
-    for (let k = 0; k < 3; k++) {
-      const bg = Math.min(247, src[i + k] * hell * [0.985, 1.0, 1.02][k]);
-      let p = src[i + k]; p = l + (p - l) * [0.88, 0.92, 0.94][k]; p = 255 * Math.pow(Math.min(1, p / 255), 0.93); // weicher, etwas heller
-      o[i + k] = Math.max(0, Math.min(255, p * a + bg * (1 - a)));
-    }
-  }
-  const b = await sharp(o, { raw: { width: W, height: H, channels: 3 } }).extract({ left: 340, top: 0, width: 1203, height: 1504 }).png().toBuffer();
-  await sv(b, 'portrait', [480, 800, 1200], 60);
-  await sharp(b).png().toFile(process.argv[2] + '/portrait.png');
-  await sharp(b).extract({ left: 160, top: 60, width: 900, height: 900 }).resize(900).jpeg({ quality: 82, mozjpeg: true }).toFile(`${P}markus-schauer-heilpraktiker-physiotherapeut.jpg`);
-}
+// --- Portrait: seit Dezember 2026 eigenes Skript, siehe scripts/portrait.mjs
 // --- Praxisfoto
 {
   const b = await sharp(A + 'bilder/uebermich2.png').flatten({ background: '#fff' }).modulate({ brightness: 1.02, saturation: 0.94 }).png().toBuffer();

@@ -21,3 +21,5 @@ node scripts/pruefen.mjs   # prüft Titel, Links, Schema, Telefonnummern, Sitema
 Texte und Bilder sind urheberrechtlich geschützt. Schriften: Newsreader und Figtree (SIL Open Font License).
 
 3D-Modell des Gleichgewichtsorgans: `scripts/3d/ohr.html`, über einen lokalen Server im Projektordner öffnen (z. B. `python3 -m http.server`), Parameter stehen oben in der Datei.
+
+Portrait: `node scripts/portrait.mjs quellen/portrait-markus.jpg` erzeugt alle Größen (das Original liegt nur lokal in `quellen/`). Vorschaubild für geteilte Links: `scripts/og.html` über einen lokalen Server öffnen, bei 1200 x 630 als Screenshot speichern und als `public/bilder/og.jpg` ablegen.
