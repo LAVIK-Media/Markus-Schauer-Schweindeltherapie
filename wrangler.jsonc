@@ -1,0 +1,17 @@
+// Cloudflare Workers: reine statische Website aus dist/, ohne Server-Code.
+// Ohne diese Datei baut `wrangler deploy` (ab etwa 4.17x) das Projekt automatisch
+// auf den Astro-Cloudflare-Adapter um und bricht dabei ab.
+// Custom Domains werden im Cloudflare-Dashboard gepflegt, nicht hier.
+{
+  "name": "markus-schauer-schweindeltherapie",
+  "compatibility_date": "2026-11-01",
+  "build": {
+    // Vorschau-Build (noindex). Für den Livegang: "npm run build:live"
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
