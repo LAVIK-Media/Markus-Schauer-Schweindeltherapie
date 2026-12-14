@@ -15,7 +15,7 @@ for (const f of files) {
   const h1 = (h.match(/<h1[\s>]/g) || []).length; if (h1 !== 1) F(`${n} H1-Anzahl ${h1}`);
   if (!/rel="canonical"/.test(h)) F(`${n} kein Canonical`);
   try { const j = JSON.parse(h.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]); const ids = new Set(j['@graph'].map((x) => x['@id']).filter(Boolean)); if (!ids.size) F(n + ' JSON-LD leer'); } catch (e) { F(`${n} JSON-LD ${e.message}`); }
-  for (const m of h.matchAll(/(?:href|src)="(\/[^"#?]*)(#[^"]*)?"/g)) { const p = path.join(D, decodeURI(m[1])); if (!(fs.existsSync(p) && (fs.statSync(p).isFile() || fs.existsSync(path.join(p, 'index.html'))))) F(`${n} toter Link ${m[1]}`); else if (m[2] && m[2].length > 1) { const z = fs.statSync(p).isFile() ? p : path.join(p, 'index.html'); if (!fs.readFileSync(z, 'utf8').includes(`id="${m[2].slice(1)}"`)) F(`${n} toter Anker ${m[1]}${m[2]}`); } }
+  for (const m of h.matchAll(/(?:href|src)="(\/[^"#?]*)(?:\?[^"#]*)?(#[^"]*)?"/g)) { const p = path.join(D, decodeURI(m[1])); if (!(fs.existsSync(p) && (fs.statSync(p).isFile() || fs.existsSync(path.join(p, 'index.html'))))) F(`${n} toter Link ${m[1]}`); else if (m[2] && m[2].length > 1) { const z = fs.statSync(p).isFile() ? p : path.join(p, 'index.html'); if (!fs.readFileSync(z, 'utf8').includes(`id="${m[2].slice(1)}"`)) F(`${n} toter Anker ${m[1]}${m[2]}`); } }
   for (const m of h.matchAll(/srcset="([^"]+)"/g)) for (const s of m[1].split(',')) { const p = s.trim().split(' ')[0].split('?')[0]; if (!fs.existsSync(D + p)) F(`${n} Bild fehlt ${p}`); }
   for (const m of h.matchAll(/<img\b[^>]*>/g)) if (!/\balt(=|\s|>)/.test(m[0])) F(`${n} Bild ohne alt`);
   for (const m of h.matchAll(/tel:([^"]+)"/g)) if (m[1] !== '+491783534573') F(`${n} falsche Telefonnummer ${m[1]}`);

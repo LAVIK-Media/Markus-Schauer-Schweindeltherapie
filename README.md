@@ -25,3 +25,5 @@ Texte und Bilder sind urheberrechtlich geschützt. Schriften: Newsreader und Fig
 Portrait: `node scripts/portrait.mjs quellen/portrait-markus.jpg` erzeugt alle Größen (das Original liegt nur lokal in `quellen/`). Vorschaubild für geteilte Links: `scripts/og.html` über einen lokalen Server öffnen, bei 1200 x 630 als Screenshot speichern und als `public/bilder/og.jpg` ablegen.
 
 Praxisbilder (Ohr, Halswirbelsäule, Behandlung): lizenzfreie Pexels-Fotos, Herkunft und Zuschnitt in `scripts/praxisbilder.mjs` (Originale nur lokal in `quellen/`).
+
+Favicon: `public/favicon.svg` ist das Zeichen aus `src/components/Logo.astro` auf dunklem Grund. `node scripts/favicon.mjs` erzeugt daraus `public/favicon.ico`. Die Favicon-Adressen tragen wie die Bilder eine Inhaltskennung (`?v=`), damit Browser ein geändertes Favicon sofort laden.
