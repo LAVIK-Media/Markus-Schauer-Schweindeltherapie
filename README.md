@@ -26,4 +26,4 @@ Portrait: `node scripts/portrait.mjs quellen/portrait-markus.jpg` erzeugt alle G
 
 Praxisbilder (Ohr, Halswirbelsäule, Behandlung): lizenzfreie Pexels-Fotos, Herkunft und Zuschnitt in `scripts/praxisbilder.mjs` (Originale nur lokal in `quellen/`).
 
-Favicon: `public/favicon.svg` ist das Zeichen aus `src/components/Logo.astro` auf dunklem Grund. `node scripts/favicon.mjs` erzeugt daraus `public/favicon.ico`. Die Favicon-Adressen tragen wie die Bilder eine Inhaltskennung (`?v=`), damit Browser ein geändertes Favicon sofort laden.
+Favicon: `node scripts/favicon.mjs` erzeugt alle Favicons aus dem Zeichen in `src/components/Logo.astro` (Kreis und vier Pfeile, transparent, im dunklen Browser-Modus hellblau; nur das Apple-Touch-Icon hat weißen Grund, weil iOS Transparenz schwarz füllt). Die Favicon-Adressen tragen wie die Bilder eine Inhaltskennung (`?v=`), damit Browser ein geändertes Favicon sofort laden.
