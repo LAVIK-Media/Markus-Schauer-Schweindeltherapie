@@ -1,5 +1,6 @@
 // Prüft dist/: Titel, Beschreibung, H1, JSON-LD, interne Links, Bilder, Sitemap
 import fs from 'node:fs'; import path from 'node:path';
+const HAUPT = fs.readFileSync('src/data/site.ts', 'utf8').match(/url: '([^']+)'/)[1]; // eigene Domain aus SITE.url
 const D = 'dist'; const files = []; (function w(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? w(p) : p.endsWith('.html') && files.push(p); } })(D);
 let fehler = 0; const F = (m) => { fehler++; console.log('FEHLER', m); };
 const titel = new Map(), desc = new Map(); let max = 0;
@@ -18,7 +19,7 @@ for (const f of files) {
   for (const m of h.matchAll(/srcset="([^"]+)"/g)) for (const s of m[1].split(',')) { const p = s.trim().split(' ')[0]; if (!fs.existsSync(D + p)) F(`${n} Bild fehlt ${p}`); }
   for (const m of h.matchAll(/<img\b[^>]*>/g)) if (!/\balt(=|\s|>)/.test(m[0])) F(`${n} Bild ohne alt`);
   for (const m of h.matchAll(/tel:([^"]+)"/g)) if (m[1] !== '+491783534573') F(`${n} falsche Telefonnummer ${m[1]}`);
-  const ext = [...h.matchAll(/<(?:script|link|img|iframe)[^>]+(?:src|href)="(https?:\/\/[^"]+)"/g)].map((m) => m[1]).filter((u) => !u.startsWith('https://www.schwindeltherapie-schauer.de')); if (ext.length) F(`${n} lädt extern: ${ext}`);
+  const ext = [...h.matchAll(/<(?:script|link|img|iframe)[^>]+(?:src|href)="(https?:\/\/[^"]+)"/g)].map((m) => m[1]).filter((u) => !u.startsWith(HAUPT)); if (ext.length) F(`${n} lädt extern: ${ext}`);
 }
 const sm = [...fs.readFileSync(D + '/sitemap.xml', 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
 for (const s of sm) if (!fs.existsSync(path.join(D, s, 'index.html'))) F('Sitemap: ' + s);

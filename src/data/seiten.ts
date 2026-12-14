@@ -13,5 +13,5 @@ export const SEITEN: { href: string; name: string; info: string; prio: number }[
   { href: '/kosten/', name: 'Kosten', info: 'Heilpraktikerrechnung, Privatrezept, Selbstzahler', prio: 0.7 },
   { href: '/kontakt/', name: 'Kontakt und Anfahrt', info: 'Telefon, E-Mail, Adresse', prio: 0.8 },
   { href: '/aktuelles/', name: 'Aktuelles', info: 'Vorträge, Kurse, PPPD', prio: 0.5 },
-  { href: '/links/', name: 'Links', info: 'Weiterführende Adressen', prio: 0.3 },
+  { href: '/links/', name: 'Empfohlene Adressen', info: 'Ärzte in Bad Tölz und Kolleginnen in der Schwindeltherapie', prio: 0.4 },
 ];

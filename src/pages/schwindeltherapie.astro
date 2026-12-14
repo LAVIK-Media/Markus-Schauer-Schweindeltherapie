@@ -19,7 +19,7 @@ const faq = [
   <div class="wrap voll">
     <div class="karten vier">{THERAPIEN.map((g) => <section class="karte" id={g.id}><Bild name={thBild[g.id]} inhalt sizes="(min-width: 1160px) 22vw, (min-width: 680px) 45vw, 92vw" /><div class="karte-text"><h2>{g.t}</h2><ul>{g.items.map((t) => <li>{t === 'EMDR' ? <a href="/emdr/">EMDR bei Schwindel</a> : t}</li>)}</ul></div></section>)}</div>
     <div class="merkmale">
-      <section class="merkmal"><h2>Beratung zu Medikamenten</h2><p>Medikamente können Schwindel auslösen oder verstärken. Zur Therapie gehört deshalb auch die <a href="/schwindelerkrankungen/schwindel-durch-medikamente/">Medikamentenberatung</a>.</p></section>
+      <section class="merkmal"><h2>Beratung zu Medikamenten</h2><p>Medikamente können Schwindel auslösen oder verstärken. Zur Therapie gehört deshalb auch die <a href="/schwindelerkrankungen/schwindel-durch-medikamente/">Medikamentenberatung</a>, auch bei Fragen zu Schwindel durch Medikamente. Verschreibungspflichtige Medikamente bitte nur nach Rücksprache mit Ihrem Arzt ändern oder absetzen.</p></section>
       <section class="merkmal"><h2>Behandlungsplan und Bericht</h2><p>Sie erhalten einen individuellen Behandlungsplan, bei Bedarf mit Rezepten und einem Übungsprogramm. Auf Wunsch erstelle ich einen Behandlungsbericht für Ihren Hausarzt, HNO-Arzt oder Neurologen.</p></section>
     </div>
     <div class="lauf"><Autor /></div>

@@ -1,6 +1,6 @@
 // Zentrale Stammdaten. Domain, Telefon, Adresse NUR hier ändern.
 export const SITE = {
-  url: 'https://www.schwindeltherapie-schauer.de',
+  url: 'https://www.schwindelbehandlung.de',
   name: 'Schwindeltherapie Markus Schauer',
   person: 'Markus Schauer',
   beruf: 'Physiotherapeut und Heilpraktiker',
@@ -15,7 +15,10 @@ export const SITE = {
   facebook: 'https://www.facebook.com/profile.php?id=100086680076807',
   linkedin: 'https://www.linkedin.com/in/markus-schauer-70a885425',
   xing: 'https://www.xing.com/profile/Markus_Schauer7/web_profiles',
-  stand: '2026-11-24',
+  stand: '2026-12-14',
+  termine: 'Nach telefonischer Vereinbarung',
+  dauer: '60 Minuten',
+  preis: '95 €',
 };
 
 // Erst mit "npm run build:live" darf Google die Seite indexieren.

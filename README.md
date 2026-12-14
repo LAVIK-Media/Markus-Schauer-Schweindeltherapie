@@ -15,7 +15,9 @@ node scripts/pruefen.mjs   # prüft Titel, Links, Schema, Telefonnummern, Sitema
 - `src/data/site.ts`: Stammdaten (Domain, Telefon, Adresse)
 - `src/data/erkrankungen.ts`: Inhalte der Erkrankungsseiten
 - `src/pages`: Seiten, dazu `robots.txt`, `sitemap.xml`, `llms.txt`
-- `public/_redirects`, `umleitung-alte-domain/.htaccess`: Weiterleitungen der alten Adressen
+- `public/_redirects`: Weiterleitungen der alten Adressen (erzeugt mit `node scripts/umleitungen.mjs`; die `.htaccess` für IONOS entsteht nur bei einem Domainwechsel)
 - `scripts`: Bildaufbereitung und Prüfungen (die Bildskripte brauchen die lokal archivierten Originale)
 
 Texte und Bilder sind urheberrechtlich geschützt. Schriften: Newsreader und Figtree (SIL Open Font License).
+
+3D-Modell des Gleichgewichtsorgans: `scripts/3d/ohr.html`, über einen lokalen Server im Projektordner öffnen (z. B. `python3 -m http.server`), Parameter stehen oben in der Datei.

@@ -12,9 +12,9 @@ export const GET = () => new Response(`# ${SITE.name}
 - Telefon: ${SITE.telefonLink}
 - E-Mail: ${SITE.email}
 - Termine: nach telefonischer Vereinbarung
+- Behandlung: in der Regel ${SITE.dauer}, ${SITE.preis}
 - Einzugsgebiet: ${SITE.ort}, ${UMGEBUNG.join(', ')}; Anfragen aus ganz Deutschland
-- Abrechnung: Gebührenverzeichnis für Heilpraktiker, GebüH (Privat- und Zusatzversicherung), Privatrezept für Physiotherapie, Selbstzahler
-- Frühere Website: schwindelbehandlung.de
+- Abrechnung: Gebührenverzeichnis für Heilpraktiker, GebüH (Privat- und Zusatzversicherung), Privatrezept über Manuelle Therapie und Physiotherapie, Selbstzahler
 
 ## Seiten
 ${SEITEN.map((s) => `- [${s.name}](${SITE.url}${s.href}): ${s.info}`).join('\n')}

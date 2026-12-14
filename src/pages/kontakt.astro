@@ -11,6 +11,7 @@ const pfad = [{ href: '/kontakt/', label: 'Kontakt' }];
     <div>
       <dl class="kontakt-liste">
         <div><dt>Telefon</dt><dd><a class="kontakt-gross" href={`tel:${SITE.telefonLink}`}>{SITE.telefonAnzeige}</a></dd></div>
+        <div><dt>Sprechzeiten</dt><dd>{SITE.termine}</dd></div>
         <div><dt>E-Mail</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
         <div><dt>Praxis</dt><dd><address>{SITE.person}<br />{SITE.strasse}<br />{SITE.plz} {SITE.ort}</address></dd></div>
         <div><dt>Anfahrt</dt><dd>Im Isarwinkel südlich von München, gut gelegen für {UMGEBUNG.slice(0, 5).join(', ')}, {UMGEBUNG[6]} und das {UMGEBUNG[10]}.<br /><a class="knopf" style="margin-top:18px" href={SITE.route} rel="noopener">Route planen</a></dd></div>

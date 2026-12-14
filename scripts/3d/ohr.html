@@ -1,0 +1,71 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Gleichgewichtsorgan als 3D-Render. Aufruf über einen lokalen Server im Projektordner, Parameter:
+     dpr, x, s, r (Drehung in Grad), d/tx/ty/ox/oy (Kamera für Nahaufnahmen), ohneKanal=1 (keine Steinchen im Bogengang) -->
+<style>html,body{margin:0;background:#0a1f35;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { edgeTable, triTable } from 'three/addons/objects/MarchingCubes.js';
+const q = new URLSearchParams(location.search), W = innerWidth, H = innerHeight, rot = +(q.get('r') || 0);
+const R = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setPixelRatio(+(q.get('dpr') || 2)); R.setSize(W, H); R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.0; document.body.append(R.domElement);
+const sc = new T.Scene();
+{ const c = document.createElement('canvas'); c.width = 1024; c.height = 768; const x = c.getContext('2d'); x.fillStyle = '#0a1f35'; x.fillRect(0, 0, 1024, 768); const g = x.createRadialGradient(490, 370, 10, 490, 370, 380); g.addColorStop(0, 'rgba(38,104,158,.62)'); g.addColorStop(.5, 'rgba(24,72,116,.32)'); g.addColorStop(1, 'rgba(10,31,53,0)'); x.fillStyle = g; x.fillRect(0, 0, 1024, 768); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; sc.background = t; }
+const cam = new T.PerspectiveCamera(26, W / H, 0.1, 60); cam.position.set(0, 0.5, 10.4); cam.lookAt(0, 0, 0);
+if (q.get('d')) { cam.position.set(+q.get('tx') + (+q.get('ox') || 0), +q.get('ty') + (+q.get('oy') || 0.3), +q.get('d')); cam.lookAt(+q.get('tx'), +q.get('ty'), 0); }
+const pm = new T.PMREMGenerator(R); sc.environment = pm.fromScene(new RoomEnvironment(), 0.03).texture; sc.environmentIntensity = 0.5;
+
+// ---- Form als Distanzfeld
+const V = (x, y, z) => new T.Vector3(x, y, z);
+const NX = 250, NY = 220, NZ = 210, MIN = V(-2.5, -2.1, -1.9), ST = 0.0212;
+const mk = () => new Float32Array(NX * NY * NZ).fill(9);
+function seg(f, a, b, ra, rb) { const m = Math.max(ra, rb) + 0.34, lo = a.clone().min(b).subScalar(m).sub(MIN).divideScalar(ST).floor(), hi = a.clone().max(b).addScalar(m).sub(MIN).divideScalar(ST).ceil(); const ab = b.clone().sub(a), ll = ab.lengthSq() || 1e-6;
+  for (let z = Math.max(0, lo.z); z < Math.min(NZ, hi.z); z++) for (let y = Math.max(0, lo.y); y < Math.min(NY, hi.y); y++) for (let x = Math.max(0, lo.x); x < Math.min(NX, hi.x); x++) { const px = MIN.x + x * ST - a.x, py = MIN.y + y * ST - a.y, pz = MIN.z + z * ST - a.z; let t = (px * ab.x + py * ab.y + pz * ab.z) / ll; t = t < 0 ? 0 : t > 1 ? 1 : t; const dx = px - ab.x * t, dy = py - ab.y * t, dz = pz - ab.z * t, d = Math.sqrt(dx * dx + dy * dy + dz * dz) - (ra + (rb - ra) * t), i = x + NX * (y + NY * z); if (d < f[i]) f[i] = d; } }
+function path(f, fn, n, rad) { let p = fn(0), r = rad(0); for (let i = 1; i <= n; i++) { const t = i / n, p2 = fn(t), r2 = rad(t); seg(f, p, p2, r, r2); p = p2; r = r2; } }
+const spline = (pts, amp, r0 = 0.112) => { const c = new T.CatmullRomCurve3(pts.map((p) => V(...p)), false, 'centripetal'); return [(t) => c.getPointAt(t), (t) => r0 + 0.12 * Math.exp(-Math.pow((t - amp) / 0.055, 2))]; };
+const fv = mk(), fk = [];
+// Vorhof: Utriculus und Sacculus
+seg(fv, V(-0.62, 0.0, -0.02), V(0.12, -0.06, 0.06), 0.27, 0.34); seg(fv, V(0.3, -0.4, 0.16), V(0.44, -0.48, 0.18), 0.25, 0.22); seg(fv, V(0.1, -0.1, 0.05), V(0.36, -0.42, 0.17), 0.26, 0.2);
+const cs = [
+  spline([[0.02, 0.0, 0.16], [0.1, 0.3, 0.3], [0.26, 0.78, 0.46], [0.14, 1.28, 0.42], [-0.24, 1.48, 0.12], [-0.56, 1.2, -0.2], [-0.64, 0.72, -0.34], [-0.58, 0.3, -0.24], [-0.46, 0.02, -0.06]], 0.09),
+  spline([[-0.5, 0.0, -0.02], [-0.86, -0.22, 0.06], [-1.28, -0.3, 0.08], [-1.68, 0.06, 0.0], [-1.72, 0.58, -0.16], [-1.4, 0.98, -0.32], [-0.98, 1.02, -0.4], [-0.68, 0.74, -0.36], [-0.58, 0.3, -0.24], [-0.46, 0.04, -0.08]], 0.17),
+  spline([[0.06, -0.02, 0.12], [0.1, 0.1, 0.46], [-0.08, 0.16, 0.92], [-0.56, 0.2, 1.2], [-1.1, 0.2, 1.04], [-1.32, 0.16, 0.56], [-1.06, 0.1, 0.16], [-0.6, 0.02, 0.0]], 0.13),
+];
+for (const [f, r] of cs) { const g = mk(); path(g, f, 110, r); fk.push(g); }
+// Hörschnecke
+const fc = mk(), ax = V(0.62, -0.28, 0.73).normalize(), up = V(0.1, 0.96, 0.2).sub(ax.clone().multiplyScalar(V(0.1, 0.96, 0.2).dot(ax))).normalize(), sd = ax.clone().cross(up); const c0 = V(1.08, -0.68, 0.14);
+path(fc, (t) => { const a = -2.2 + t * Math.PI * 2 * 2.55, r = 0.6 * Math.pow(1 - t, 0.95) + 0.015; return c0.clone().addScaledVector(up, Math.cos(a) * r).addScaledVector(sd, Math.sin(a) * r).addScaledVector(ax, t * 0.78); }, 200, (t) => 0.205 * (1 - t) + 0.09);
+seg(fv, V(0.42, -0.46, 0.18), V(0.72, -0.56, 0.06), 0.2, 0.2);
+const smin = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };
+const F = fv; for (let i = 0; i < F.length; i++) { let d = F[i]; for (const g of fk) d = smin(d, g[i], 0.16); d = smin(d, fc[i], 0.12); F[i] = d; }
+
+// ---- Marching Cubes
+const pos = [], nor = [], G = (x, y, z) => F[x + NX * (y + NY * z)];
+const gr = (x, y, z) => [G(Math.min(NX - 1, x + 1), y, z) - G(Math.max(0, x - 1), y, z), G(x, Math.min(NY - 1, y + 1), z) - G(x, Math.max(0, y - 1), z), G(x, y, Math.min(NZ - 1, z + 1)) - G(x, y, Math.max(0, z - 1))];
+const C = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]], E = [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]];
+for (let z = 0; z < NZ - 1; z++) for (let y = 0; y < NY - 1; y++) for (let x = 0; x < NX - 1; x++) { const v0 = G(x, y, z); if (v0 > 0.12 || v0 < -0.2) continue; let ci = 0; const vs = []; for (let k = 0; k < 8; k++) { const d = G(x + C[k][0], y + C[k][1], z + C[k][2]); vs.push(d); if (d < 0) ci |= 1 << k; } if (!edgeTable[ci]) continue; const ev = [], en = []; for (let e = 0; e < 12; e++) if (edgeTable[ci] & (1 << e)) { const [a, b] = E[e], t = vs[a] / (vs[a] - vs[b]), A = C[a], B = C[b], ga = gr(x + A[0], y + A[1], z + A[2]), gb = gr(x + B[0], y + B[1], z + B[2]); ev[e] = [0, 1, 2].map((k) => [x, y, z][k] + A[k] + (B[k] - A[k]) * t); en[e] = [0, 1, 2].map((k) => ga[k] + (gb[k] - ga[k]) * t); } for (let k = ci * 16; triTable[k] !== -1; k += 3) for (const e of [triTable[k], triTable[k + 2], triTable[k + 1]]) { const p = ev[e], n = en[e], l = Math.hypot(...n) || 1; pos.push(MIN.x + p[0] * ST, MIN.y + p[1] * ST, MIN.z + p[2] * ST); nor.push(n[0] / l, n[1] / l, n[2] / l); } }
+const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new T.Float32BufferAttribute(nor, 3));
+const grp = new T.Group(); sc.add(grp);
+const glas = new T.MeshPhysicalMaterial({ color: '#cfe9fb', roughness: 0.07, transmission: 1, thickness: 0.22, ior: 1.22, attenuationColor: new T.Color('#5fb4ea'), attenuationDistance: 1.5, clearcoat: 1, clearcoatRoughness: 0.05, iridescence: 0.5, iridescenceIOR: 1.3, specularIntensity: 1, envMapIntensity: 0.75, side: T.FrontSide });
+glas.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+  float fr = 1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition)));
+  totalEmissiveRadiance += vec3(0.30,0.62,0.95) * pow(fr, 2.1) * 1.15 + vec3(1.0,0.72,0.42) * pow(fr, 5.0) * smoothstep(-0.2, 0.9, -normalize(vNormal).x) * 1.1 + vec3(0.05,0.12,0.2) * (1.0 - fr);`); };
+grp.add(new T.Mesh(geo, glas));
+
+// Ohrsteinchen: im Vorhof immer, im hinteren Bogengang nur ohne ohneKanal=1
+const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+const km = new T.MeshStandardMaterial({ color: '#ff9a2b', emissive: '#ff7300', emissiveIntensity: 0.85, roughness: 0.3, metalness: 0.1 });
+for (let i = 0; i < 70; i++) { const m = new T.Mesh(new T.DodecahedronGeometry(0.018 + rnd() * 0.028), km); m.position.set(-0.46 + rnd() * 0.66, -0.2 + rnd() * rnd() * 0.16, -0.12 + rnd() * 0.3); m.rotation.set(rnd() * 6, rnd() * 6, 0); grp.add(m); }
+const [pf] = cs[1];
+for (let i = 0; i < 16; i++) { const p = pf(0.3 + i * 0.011), m = new T.Mesh(new T.DodecahedronGeometry(0.026 + rnd() * 0.024), km); m.position.copy(p).add(V((rnd() - 0.5) * 0.08, (rnd() - 0.5) * 0.08, (rnd() - 0.5) * 0.08)); if (q.get('ohneKanal') !== '1') grp.add(m); }
+
+// Nervenfasern
+sc.fog = new T.Fog('#0b2440', 10.7, 13.0); glas.fog = false;
+for (let i = 0; i < 90; i++) { const a = rnd() * 6.28, r = Math.sqrt(rnd()) * 0.17, o = V(0, Math.cos(a) * r, Math.sin(a) * r), w = () => (rnd() - 0.5) * 0.06, k = i % 5; const st = k === 0 ? V(0.16, 0.06, -0.12) : k === 1 ? V(-0.2, 0.02, -0.2) : k === 2 ? V(0.36, -0.36, -0.12) : V(0.98 + rnd() * 0.14, -0.5 + rnd() * 0.12, -0.2); const c = new T.CatmullRomCurve3([st.clone().addScaledVector(o, 0.5), V(0.86 + w(), -0.1 + w(), -0.5).addScaledVector(o, 1), V(1.4 + w(), 0.16 + w(), -0.92).add(o), V(2.1 + w(), 0.34 + w(), -1.5).addScaledVector(o, 1.05), V(3.2 + w(), 0.42 + w(), -2.4).addScaledVector(o, 1.2), V(4.8, 0.36, -3.6).addScaledVector(o, 1.5)]); const g = new T.TubeGeometry(c, 90, 0.0095 + rnd() * 0.008, 6); grp.add(new T.Mesh(g, new T.MeshStandardMaterial({ color: i % 4 ? '#e09a52' : '#ffd09a', roughness: 0.5, emissive: '#c4661a', emissiveIntensity: 0.28 }))); }
+
+const L = (c, i, x, y, z) => { const l = new T.DirectionalLight(c, i); l.position.set(x, y, z); sc.add(l); };
+L('#ffd9ab', 3.2, -5, 4, 5); L('#7fc4ff', 2.6, 6, 2, -4); L('#ffffff', 0.9, 2, 6, 4); L('#4a8fd0', 1.2, -4, -4, -2);
+grp.rotation.y = -0.18 + rot * Math.PI / 180; grp.rotation.x = 0.16; grp.position.set(+(q.get('x') || 0.12), -0.18, 0); grp.scale.setScalar(+(q.get('s') || 1.14));
+R.render(sc, cam); document.title = 'fertig ' + pos.length;
+</script>

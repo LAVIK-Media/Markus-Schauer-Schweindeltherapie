@@ -14,7 +14,7 @@ const zeit: [string, string][] = [
   ['2001', 'Manuelle Therapie (Kaltenborn-Evjenth) bei Franz van den Berg'],
   ['2001', 'Manuelle Trainings- und Sporttherapie, Rückenschullehrer, Hemimassage'],
   ['2002', 'Viszeraltherapeut Osteopathie bei Marc De Coster'],
-  ['2003', 'Heilpraktiker, erste Behandlungen von Schwindelpatienten'],
+  ['2003', 'Heilpraktiker: behördliche Erlaubnis zur berufsmäßigen Ausübung der Heilkunde. Erste Behandlungen von Schwindelpatienten'],
   ['2003', 'Lymphdrainage'],
   ['2004', 'Ohrakupunktur bei Franz Thews'],
   ['2004', 'Dorntherapeut, Kursleiter für Progressive Muskelentspannung nach Jacobson'],
@@ -37,6 +37,7 @@ const spezial = ['Ausbildung zum Schwindel- und Vestibulartherapeuten bei Silvy 
     <div class="seite">
       <div class="portrait-feld"><Bild name="portrait" sizes="370px" alt="Portrait von Markus Schauer" /></div>
       <section class="blick" aria-label="Kurzprofil"><dl><div><dt>Beruf</dt><dd>Physiotherapeut, Heilpraktiker</dd></div><div><dt>Schwerpunkt</dt><dd>Schwindel und Gleichgewicht</dd></div><div><dt>Praxis</dt><dd>{SITE.strasse}, {SITE.ort}</dd></div></dl><a class="knopf" href={`tel:${SITE.telefonLink}`}>{SITE.telefonAnzeige}</a></section>
+      <section class="blick" aria-label="Im Netz"><h2>Im Netz</h2><p>Austausch mit Kollegen und in Schwindelforen.</p><div class="netz"><a class="chip" href={SITE.linkedin} rel="noopener me">LinkedIn</a><a class="chip" href={SITE.xing} rel="noopener me">XING</a><a class="chip" href={SITE.facebook} rel="noopener me">Facebook</a></div><a class="mehr" href="/links/">Empfohlene Adressen</a></section>
     </div>
   </div>
   <Kontaktband />

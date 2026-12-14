@@ -14,7 +14,8 @@ const faq = [
   { f: 'Welche Schwindelerkrankungen werden behandelt?', a: 'Unter anderem Lagerungsschwindel, PPPD (funktioneller Schwindel), HWS-Schwindel, Morbus Menière, vestibuläre Migräne, Neuritis vestibularis, bilaterale Vestibulopathie, Altersschwindel bei Polyneuropathie, Gleichgewichtsstörungen, Schwindel durch Medikamente, Schwindel nach neurologischen Erkrankungen und Schwindel unklarer Ursache.' },
   { f: 'Welche Therapie hilft gegen Schwindel?', a: 'Das hängt von der Ursache ab. Deshalb steht am Anfang eine gründliche Diagnose. Danach kommen zum Beispiel Lagerungsmanöver, Blickstabilisationsübungen, Gleichgewichtstraining, Halswirbelsäulenbehandlung oder EMDR infrage, ergänzt durch Naturheilkunde.' },
   { f: 'Was bringe ich zum ersten Termin mit?', a: 'Ihre bisherigen Untersuchungsergebnisse, zum Beispiel Blutwerte, CT-, MRT- oder Röntgenbefunde, und eine Liste Ihrer Medikamente. Beides besprechen wir im Anamnesegespräch.' },
-  { f: 'Wer übernimmt die Kosten?', a: 'Es gibt drei Wege: Abrechnung nach dem Gebührenverzeichnis für Heilpraktiker (GebüH) über die private Krankenversicherung oder eine Zusatzversicherung, ein Privatrezept für Physiotherapie von Ihrem Arzt oder eine Privatrechnung als Selbstzahler.' },
+  { f: 'Wer übernimmt die Kosten?', a: 'Es gibt drei Wege: Abrechnung nach dem Gebührenverzeichnis für Heilpraktiker (GebüH) über die private Krankenversicherung oder eine Zusatzversicherung, ein Privatrezept Ihres Arztes über Manuelle Therapie und Physiotherapie oder eine Privatrechnung als Selbstzahler. Eine Behandlung dauert in der Regel 60 Minuten und kostet 95 €.' },
+  { f: 'Wie lange dauert ein Termin, und was kostet er?', a: `Eine Behandlung dauert in der Regel ${SITE.dauer}, auch beim ersten Termin, und kostet ${SITE.preis}. Termine gibt es ${SITE.termine.toLowerCase()}.` },
   { f: 'Bekommt mein Arzt einen Bericht?', a: 'Auf Wunsch erstelle ich einen Behandlungsbericht für Ihren Hausarzt, HNO-Arzt oder Neurologen.' },
 ];
 const kacheln: [string, string][] = [['lagerungsschwindel', 'gross-l'], ['pppd', 'gross-r'], ['hws-schwindel', 'drittel'], ['morbus-meniere', 'drittel'], ['vestibulaere-migraene', 'drittel'], ['neuritis-vestibularis', 'drittel'], ['bilaterale-vestibulopathie', 'drittel'], ['altersschwindel', 'drittel']];
@@ -162,10 +163,10 @@ const thBild: Record<string, string> = { gleichgewicht: 'ohr-bogen', wirbelsaeul
 
   <section class="kosten" aria-labelledby="kosten-titel">
     <div class="wrap">
-      <header class="kopfzeile zwei"><h2 id="kosten-titel">Drei Wege der Abrechnung</h2><p class="vorspann">Klären Sie vor dem ersten Termin, welcher Weg für Sie passt. Bei Fragen rufen Sie mich an.</p></header>
+      <header class="kopfzeile zwei"><h2 id="kosten-titel">Drei Wege der Abrechnung</h2><p class="vorspann">Eine Behandlung dauert in der Regel {SITE.dauer}, auch der Ersttermin, und kostet {SITE.preis}. Bei Fragen zur Abrechnung rufen Sie mich an.</p></header>
       <div class="karten drei">
         <div class="weg"><h3>Heilpraktiker­rechnung</h3><p>Private Krankenversicherung oder Zusatzversicherung. Abgerechnet wird nach dem Gebührenverzeichnis für Heilpraktiker (GebüH).</p></div>
-        <div class="weg"><h3>Privatrezept</h3><p>Ein von Ihrem Arzt ausgestelltes Privatrezept für Physiotherapie.</p></div>
+        <div class="weg"><h3>Privatrezept</h3><p>Ein von Ihrem Arzt ausgestelltes Privatrezept über Manuelle Therapie und Physiotherapie, beides auf einer Verordnung.</p></div>
         <div class="weg"><h3>Selbstzahler</h3><p>Sie erhalten eine Privatrechnung.</p></div>
       </div>
     </div>

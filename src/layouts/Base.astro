@@ -33,6 +33,7 @@ const praxis = {
   address: { '@type': 'PostalAddress', streetAddress: SITE.strasse, postalCode: SITE.plz, addressLocality: SITE.ort, addressRegion: 'Bayern', addressCountry: 'DE' },
   geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng },
   hasMap: SITE.route,
+  priceRange: `${SITE.preis} pro Behandlung (${SITE.dauer})`,
   areaServed: [...[SITE.ort, ...UMGEBUNG].map((name) => ({ '@type': 'Place', name })), { '@type': 'Country', name: 'Deutschland' }],
   founder: { '@id': `${b}/#markus-schauer` },
   knowsAbout: ['Schwindel', 'Vertigo', 'Vestibuläre Rehabilitation', ...ERKRANKUNGEN.map((e) => e.name), ...SELTENE.map((s) => s.name)],
@@ -50,7 +51,7 @@ const person = {
   worksFor: { '@id': `${b}/#praxis` },
   knowsAbout: ['Schwindel', 'Vertigo', 'Vestibuläre Rehabilitation', 'PPPD', 'Lagerungsschwindel', 'EMDR', 'Manuelle Therapie'],
   hasCredential: [
-    ['Physiotherapeut', '1996'], ['Heilpraktiker', '2003'], ['EMDR-Coach und Therapeut', ''], ['Schwindel- und Vestibulartherapeut', ''], ['Manuelle Therapie (Kaltenborn-Evjenth)', '2001'],
+    ['Physiotherapeut', '1996'], ['Heilpraktiker (behördliche Erlaubnis zur berufsmäßigen Ausübung der Heilkunde)', '2003'], ['EMDR-Coach und Therapeut', ''], ['Schwindel- und Vestibulartherapeut', ''], ['Manuelle Therapie (Kaltenborn-Evjenth)', '2001'],
   ].map(([name, dateCreated]) => ({ '@type': 'EducationalOccupationalCredential', name, ...(dateCreated ? { dateCreated } : {}) })),
   sameAs: [SITE.facebook, SITE.linkedin, SITE.xing],
 };

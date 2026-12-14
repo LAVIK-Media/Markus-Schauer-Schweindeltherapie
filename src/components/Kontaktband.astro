@@ -10,6 +10,7 @@ const { titel = 'Termin vereinbaren' } = Astro.props;
       <h2 id="kb-titel">{titel}</h2>
       <p>Termine vereinbaren Sie telefonisch. Fragen zu Ihrem Schwindel oder zum Therapieangebot beantworte ich gerne auch per E-Mail.</p>
       <dl class="kontaktdaten">
+        <div><dt>Termine</dt><dd>{SITE.termine}</dd></div>
         <div><dt>Telefon</dt><dd><a href={`tel:${SITE.telefonLink}`}>{SITE.telefonAnzeige}</a></dd></div>
         <div><dt>E-Mail</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
         <div><dt>Praxis</dt><dd><address>{SITE.person}, {SITE.strasse}, {SITE.plz} {SITE.ort}</address></dd></div>
