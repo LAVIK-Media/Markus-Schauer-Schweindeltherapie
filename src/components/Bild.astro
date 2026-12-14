@@ -1,4 +1,5 @@
 ---
+import { v } from '../data/version';
 interface Props { name: string; alt?: string; inhalt?: boolean; sizes?: string; class?: string; eager?: boolean }
 const ALT: Record<string, string> = {
   'sicht-dreh': 'Nachgestellte Sicht bei Drehschwindel: die Berglandschaft verwirbelt', 'sicht-schwank': 'Nachgestellte Sicht bei Schwankschwindel: der Horizont wogt', 'sicht-lage': 'Nachgestellte Sicht bei Lagewechsel: der Horizont kippt', 'sicht-gang': 'Nachgestellte Sicht bei Unsicherheit im Dämmerlicht', 'sicht-doppel': 'Nachgestellte Sicht mit Doppelbildern', 'sicht-benommen': 'Nachgestellte Sicht bei Benommenheit: alles wirkt verschwommen', 'sicht-lift': 'Nachgestellte Sicht bei Liftschwindel: senkrecht verwischt',
@@ -19,9 +20,9 @@ const T: [RegExp, number[], number, number][] = [
   [/^markus$/, [560, 900, 1400], 1420, 1354],
 ];
 const [, ws, w, h] = T.find(([r]) => r.test(name))!;
-const set = (e: string) => ws.map((x) => `/bilder/${name}-${x}.${e} ${x}w`).join(', ');
+const set = (e: string) => ws.map((x) => `${v(`/bilder/${name}-${x}.${e}`)} ${x}w`).join(', ');
 ---
 <picture class={cls}>
   <source type="image/avif" srcset={set('avif')} sizes={sizes} />
-  <img src={`/bilder/${name}-${ws.at(-1)}.webp`} srcset={set('webp')} sizes={sizes} width={w} height={h} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'sync' : 'async'} fetchpriority={eager ? 'high' : undefined} />
+  <img src={v(`/bilder/${name}-${ws.at(-1)}.webp`)} srcset={set('webp')} sizes={sizes} width={w} height={h} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'sync' : 'async'} fetchpriority={eager ? 'high' : undefined} />
 </picture>

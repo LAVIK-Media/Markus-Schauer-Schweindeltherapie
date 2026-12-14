@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { SITE, NAV, LIVE, UMGEBUNG, THERAPIEN } from '../data/site';
 import { ERKRANKUNGEN, SELTENE } from '../data/erkrankungen';
 import Logo from '../components/Logo.astro';
+import { v } from '../data/version';
 
 interface Props {
   titel: string;
@@ -28,7 +29,7 @@ const praxis = {
   url: `${b}/`,
   telephone: SITE.telefonLink,
   email: SITE.email,
-  image: `${b}/bilder/markus-schauer-heilpraktiker-physiotherapeut.jpg`,
+  image: `${b}${v('/bilder/markus-schauer-heilpraktiker-physiotherapeut.jpg')}`,
   logo: `${b}/icon-512.png`,
   address: { '@type': 'PostalAddress', streetAddress: SITE.strasse, postalCode: SITE.plz, addressLocality: SITE.ort, addressRegion: 'Bayern', addressCountry: 'DE' },
   geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng },
@@ -47,7 +48,7 @@ const person = {
   jobTitle: ['Physiotherapeut', 'Heilpraktiker', 'Schwindeltherapeut'],
   description: 'Physiotherapeut (seit 1996) und Heilpraktiker (seit 2003) mit Spezialisierung auf Schwindel und vestibuläre Rehabilitation in Bad Tölz.',
   url: `${b}/ueber-mich/`,
-  image: `${b}/bilder/markus-schauer-heilpraktiker-physiotherapeut.jpg`,
+  image: `${b}${v('/bilder/markus-schauer-heilpraktiker-physiotherapeut.jpg')}`,
   worksFor: { '@id': `${b}/#praxis` },
   knowsAbout: ['Schwindel', 'Vertigo', 'Vestibuläre Rehabilitation', 'PPPD', 'Lagerungsschwindel', 'EMDR', 'Manuelle Therapie'],
   hasCredential: [
@@ -82,7 +83,7 @@ const istAktiv = (h: string) => aktuell === h || (h !== '/' && aktuell.startsWit
     <meta property="og:title" content={titel} />
     <meta property="og:description" content={beschreibung} />
     <meta property="og:url" content={url} />
-    <meta property="og:image" content={new URL(bild, b).href} />
+    <meta property="og:image" content={new URL(v(bild), b).href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
